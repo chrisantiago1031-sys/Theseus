@@ -1,0 +1,140 @@
+### `README.md`
+(Already provided in this canvas — includes setup, usage, and deployment instructions.)
+
+### `package.json`
+```json
+{
+  "name": "theseus-fantasy-league",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-scripts": "5.0.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4"
+  }
+}
+```
+
+### `tailwind.config.js`
+```js
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+```
+
+### `postcss.config.js`
+```js
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+```
+
+### `public/index.html`
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>THESEUS Fantasy Football League</title>
+  </head>
+  <body class="bg-green-50">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
+```
+
+### `src/index.css`
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+### `src/index.js`
+```js
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import THESEUSWebsite from "./App";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(
+  <React.StrictMode>
+    <THESEUSWebsite />
+  </React.StrictMode>
+);
+```
+
+### `src/App.jsx`
+```jsx
+import React, { useState } from "react";
+
+export default function THESEUSWebsite() {
+  const [leaderboard, setLeaderboard] = useState([
+    { week: 1, scores: { "Team A": 35, "Team B": 28, "Team C": 20 } },
+    { week: 2, scores: { "Team A": 25, "Team B": 30, "Team C": 22 } },
+    { week: 3, scores: { "Team A": 40, "Team B": 18, "Team C": 15 } },
+    { week: 4, scores: { "Team A": 20, "Team B": 27, "Team C": 35 } },
+  ]);
+
+  return (
+    <div className="min-h-screen bg-green-50 text-slate-900 font-sans">
+      <header className="bg-gradient-to-r from-green-700 to-emerald-500 text-white shadow-lg">
+        <div className="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center font-bold text-lg shadow">🏈</div>
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight">RWJ Fantasy Football League</h1>
+              <p className="text-sm opacity-90">THESEUS — Teaching Housestaff to Enhance Student Education with Fantasy Sports</p>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main className="max-w-7xl mx-auto px-6 py-10">
+        <section className="mb-10">
+          <h2 className="text-2xl font-bold mb-4">Welcome to THESEUS</h2>
+          <p>
+            THESEUS is an incentive program at Rutgers Robert Wood Johnson Medical School that awards points to Psychiatry residents within a Fantasy Football model.
+            During each 5-week Psychiatry clerkship, teams of residents compete head-to-head in friendly competition to tally the most points.
+          </p>
+        </section>
+        <section>
+          <h2 className="text-2xl font-bold mb-4">🏆 Live Leaderboard</h2>
+          {leaderboard.map((week, i) => (
+            <div key={i} className="mb-6 p-4 bg-white rounded-xl shadow">
+              <h3 className="font-semibold mb-2">Week {week.week}</h3>
+              <ul>
+                {Object.entries(week.scores).map(([team, score], idx) => (
+                  <li key={idx} className="flex justify-between border-b py-1">
+                    <span>{team}</span>
+                    <span className="font-bold">{score}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      </main>
+    </div>
+  );
+}
